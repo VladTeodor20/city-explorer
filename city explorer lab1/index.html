@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City Explorer</title>
+   <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+    <h1>City Explorer</h1>
+
+    <nav class="menu">
+        <a href="#destinatii">Destinații</a>
+        <a href="#planifica">Planifică</a>
+        <a href="#recomandari">Recomandări</a>
+    </nav>
+</header>
+
+<main>
+    <section id="destinatii">
+        <h2>Destinații populare</h2>
+
+        <div class="cards">
+            <article class="card featured">
+                <h3>Roma</h3>
+                <p><strong>Țara:</strong> Italia</p>
+                <p>Descoperă Colosseumul, Fontana di Trevi
+                   și istoria Romei.</p>
+                <p><strong>Durată recomandată:</strong> 4 zile</p>
+            </article>
+
+            <article class="card">
+                <h3>Paris</h3>
+                <p><strong>Țara:</strong> Franța</p>
+                <p>Vizitează Turnul Eiffel, Muzeul Luvru
+                   și cartierele romantice.</p>
+                <p><strong>Durată recomandată:</strong> 5 zile</p>
+            </article>
+
+            <article class="card">
+                <h3>Barcelona</h3>
+                <p><strong>Țara:</strong> Spania</p>
+                <p>Explorează Sagrada Familia,
+                   Parcul Güell și plajele orașului.</p>
+                <p><strong>Durată recomandată:</strong> 4 zile</p>
+            </article>
+
+            <article class="card">
+                <h3>Praga</h3>
+                <p><strong>Țara:</strong> Cehia</p>
+                <p>Descoperă Podul Carol, Castelul Praga
+                   și centrul istoric.</p>
+                <p><strong>Durată recomandată:</strong> 3 zile</p>
+            </article>
+
+            <article class="card">
+                <h3>Lisabona</h3>
+                <p><strong>Țara:</strong> Portugalia</p>
+                <p>Admiră Turnul Belém, tramvaiele
+                   istorice și priveliștile orașului.</p>
+                <p><strong>Durată recomandată:</strong> 4 zile</p>
+            </article>
+        </div>
+    </section>
+    <section id="planifica">
+    <h2>Planifică excursia</h2>
+
+    <form>
+        <label for="name">Nume</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="destination">Destinație</label>
+        <select id="destination" name="destination" required>
+            <option value="">Alege destinația...</option>
+            <option value="Roma">Roma</option>
+            <option value="Paris">Paris</option>
+            <option value="Barcelona">Barcelona</option>
+            <option value="Praga">Praga</option>
+            <option value="Lisabona">Lisabona</option>
+        </select>
+
+        <label for="days">Număr de zile</label>
+        <input type="number" id="days" name="days"
+               min="1" required>
+
+        <button type="submit">Planifică excursia</button>
+    </form>
+</section>
+    
+<section id="recomandari">
+    <h2>Recomandări de călătorie</h2>
+
+    <ul>
+        <li>
+            Rezervă cazarea și biletele de avion din timp
+            pentru a beneficia de prețuri mai bune.
+        </li>
+        <li>
+            Verifică obiectivele turistice și programul
+            acestora înainte de plecare.
+        </li>
+        <li>
+            Folosește transportul public pentru a
+            economisi bani și timp.
+        </li>
+        <li>
+            Pregătește un buget pentru mâncare,
+            transport și activități turistice.
+        </li>
+        <li>
+            Nu rata atracțiile principale ale orașului
+            și descoperă și locurile mai puțin cunoscute.
+        </li>
+    </ul>
+</section>
+
+
+
+
+
+
+</main>
+
+<footer class="site-footer">
+    <p>&copy; 2026 City Explorer | Autor: Vlad Pencescu</p>
+</footer>
+
+</body>
+</html>
+
+

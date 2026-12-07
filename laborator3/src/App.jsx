@@ -1,52 +1,74 @@
-import { useState } from 'react'
-import { destinatii as destinatiiInitiale } from './data/destinatii.js'
-import {
-  getNevizitate,
-  totalZile,
-  marcheazaVizitat,
-  adaugaDestinatie,
-  stergeDestinatie
-} from './utils/destinatii.js'
-
-import ListaDestinatii from './components/ListaDestinatii.jsx'
-import Rezumat from './components/Rezumat.jsx'
-import FormularDestinatie from './components/FormularDestinatie.jsx'
-import './App.css'
+import { useState, useEffect } from "react";
+import "./App.css";
+import { getDestinatii, postDestinatie, patchVizitat } from "./api/destinatii.js";
+import { getNevizitate, totalZile } from "./utils/destinatii.js";
+import ListaDestinatii from "./components/ListaDestinatii.jsx";
+import FormularDestinatie from "./components/FormularDestinatie.jsx";
+import Cautare from "./components/Cautare.jsx";
+import Rezumat from "./components/Rezumat.jsx";
 
 export default function App() {
-  const [destinatii, setDestinatii] = useState(destinatiiInitiale)
+  const [destinatii, setDestinatii] = useState([]);
+  const [filtru, setFiltru] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-  const nevizitate = getNevizitate(destinatii)
+  useEffect(() => {
+    getDestinatii()
+      .then((data) => {
+        setDestinatii(data);
+        setLoading(false);
+      })
+      .catch((err) => {
+        setError(err.message);
+        setLoading(false);
+      });
+  }, []);
 
-  function handleToggle(id) {
-    setDestinatii((curent) => marcheazaVizitat(curent, id))
-  }
+  const handleToggleVizitat = async (id) => {
+    const dest = destinatii.find((d) => d.id === id);
+    if (!dest) return;
+    try {
+      const updated = await patchVizitat(id, !dest.vizitat);
+      setDestinatii((prev) =>
+        prev.map((d) => (d.id === id ? updated : d))
+      );
+    } catch (err) {
+      console.error(err);
+    }
+  };
 
-  function handleAdd(destinatie) {
-    setDestinatii((curent) => adaugaDestinatie(curent, destinatie))
-  }
+  const handleAdaugaDestinatie = async (nouaDestinatie) => {
+    try {
+      const adaugata = await postDestinatie(nouaDestinatie);
+      setDestinatii((prev) => [...prev, adaugata]);
+    } catch (err) {
+      console.error(err);
+    }
+  };
 
-  function handleDelete(id) {
-    setDestinatii((curent) => stergeDestinatie(curent, id))
-  }
+  const destinatiiFiltrate = destinatii.filter((d) =>
+    d.oras.toLowerCase().includes(filtru.toLowerCase())
+  );
+
+  const nevizitate = getNevizitate(destinatii).length;
+  const zile = totalZile(destinatii);
 
   return (
-    <main>
+    <div className="container">
       <h1>City Explorer</h1>
 
-      <Rezumat
-        total={destinatii.length}
-        nevizitate={nevizitate.length}
-        zile={totalZile(nevizitate)}
-      />
+      {loading && <p className="info">Se încarcă destinațiile...</p>}
+      {error && <p className="error">Eroare: {error}</p>}
 
-      <FormularDestinatie onAdd={handleAdd} />
-
-      <ListaDestinatii
-        destinatii={destinatii}
-        onToggle={handleToggle}
-        onDelete={handleDelete}
-      />
-    </main>
-  )
+      {!loading && !error && (
+        <>
+          <Rezumat total={destinatii.length} nevizitate={nevizitate} zile={zile} />
+          <Cautare filtru={filtru} setFiltru={setFiltru} />
+          <ListaDestinatii destinatii={destinatiiFiltrate} onToggle={handleToggleVizitat} />
+          <FormularDestinatie onAdauga={handleAdaugaDestinatie} />
+        </>
+      )}
+    </div>
+  );
 }

@@ -1,56 +1,88 @@
 import { useState } from 'react'
 
-export default function FormularDestinatie({ onAdd }) {
-  const [oras, setOras] = useState('')
-  const [tara, setTara] = useState('')
-  const [zile, setZile] = useState('')
+export default function FormularDestinatie({ onAdd, seTrimite }) {
+  const [valori, setValori] = useState({ oras: '', tara: '', zile: '' })
+  const [erori, setErori] = useState({})
+
+  function handleChange(event) {
+    const { name, value } = event.target
+    setValori((curent) => ({ ...curent, [name]: value }))
+  }
+
+  function valideaza(v) {
+    const err = {}
+    if (v.oras.trim().length < 2) err.oras = 'Orașul are cel puțin două caractere.'
+    if (v.tara.trim() === '') err.tara = 'Țara este obligatorie.'
+    
+    const numarZile = Number(v.zile)
+    if (v.zile === '' || Number.isNaN(numarZile) || numarZile < 1 || numarZile > 30) {
+      err.zile = 'Numărul de zile este între 1 și 30.'
+    }
+    return err
+  }
 
   function handleSubmit(event) {
     event.preventDefault()
-
-    if (!oras.trim() || !tara.trim()) {
+    const eroriNoi = valideaza(valori)
+    
+    if (Object.keys(eroriNoi).length > 0) {
+      setErori(eroriNoi)
       return
     }
-
+    
+    setErori({})
+    
     onAdd({
-      id: crypto.randomUUID(),
-      oras: oras.trim(),
-      tara: tara.trim(),
-      zile: Number(zile),
+      oras: valori.oras.trim(),
+      tara: valori.tara.trim(),
+      zile: Number(valori.zile),
       vizitat: false
+    }).then((succes) => {
+      if (succes) {
+        setValori({ oras: '', tara: '', zile: '' })
+      }
     })
-
-    setOras('')
-    setTara('')
-    setZile('')
   }
 
   return (
-    <form className="formular" onSubmit={handleSubmit}>
-      <input
-        type="text"
-        placeholder="Oraș"
-        value={oras}
-        onChange={(e) => setOras(e.target.value)}
-      />
+    <form className="formular" onSubmit={handleSubmit} noValidate>
+      <div className="camp">
+        <input
+          name="oras"
+          placeholder="Oraș"
+          value={valori.oras}
+          onChange={handleChange}
+          className={erori.oras ? 'invalid' : ''}
+        />
+        {erori.oras && <p className="eroare-camp">{erori.oras}</p>}
+      </div>
 
-      <input
-        type="text"
-        placeholder="Țară"
-        value={tara}
-        onChange={(e) => setTara(e.target.value)}
-      />
+      <div className="camp">
+        <input
+          name="tara"
+          placeholder="Țară"
+          value={valori.tara}
+          onChange={handleChange}
+          className={erori.tara ? 'invalid' : ''}
+        />
+        {erori.tara && <p className="eroare-camp">{erori.tara}</p>}
+      </div>
 
-      <input
-        type="number"
-        placeholder="Zile"
-        min="1"
-        required
-        value={zile}
-        onChange={(e) => setZile(e.target.value)}
-      />
+      <div className="camp">
+        <input
+          name="zile"
+          type="number"
+          placeholder="Zile"
+          value={valori.zile}
+          onChange={handleChange}
+          className={erori.zile ? 'invalid' : ''}
+        />
+        {erori.zile && <p className="eroare-camp">{erori.zile}</p>}
+      </div>
 
-      <button type="submit">Adaugă</button>
+      <button type="submit" disabled={seTrimite}>
+        {seTrimite ? 'Se trimite...' : 'Adaugă'}
+      </button>
     </form>
   )
 }
